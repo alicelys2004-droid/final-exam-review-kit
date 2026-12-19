@@ -1,5 +1,13 @@
 # final-exam-review-kit · 期末复习 Claude Skill
 
+> **English** · A Claude Agent Skill for final-exam review. Give Claude your course slides, textbook, the teacher's key points and homework answers; it builds an **expandable multi-level mind map**, a **self-graded quiz bank with a wrong-answer book**, **step-by-step worked solutions with fill-in answer templates**, and **printable PDFs that never split table rows across pages**. Hard rules stop the usual AI failure modes: silently dropping "unimportant" topics, inventing practice problems, and arithmetic slips (all calculations are generated and verified by code in `tools/`, with regression tests against textbook exercises). Built and used for *Principles of Communications* (Fan Changxin, 7th ed.).
+
+<p align="center">
+  <img src="docs/demo_pcm.png" width="49%" alt="A-law PCM step-by-step encoding">
+  <img src="docs/demo_code.png" width="49%" alt="Syndrome decoding and cyclic-code encoding">
+</p>
+<p align="center"><sub>tools/ 自动生成的卷面步骤：左为 A 律 PCM 逐次比较编码，右为校正子纠错与循环码编码竖式</sub></p>
+
 一个给 Claude 用的期末复习技能（Agent Skill）。把一门课的 PPT、电子版教材、老师划的重点、作业题和答案交给 Claude，它会按固定的规则生成一套复习材料：
 
 - **可层层展开的思维导图**：课程 → 章 → 节 → 知识点 → 细分点。点到底层，能看到大白话解释、公式及每个符号的含义、老师原话和出处、对应题目、易错点、跨章节联系。
@@ -57,6 +65,7 @@ tools/gf2_code.py     线性分组码 / 循环码工具
 tools/pcm_alaw.py     A 律 13 折线 PCM 编译码
 tools/pdf_render.py   防截断 PDF 渲染
 tests/test_cases.py   回归测试
+examples/make_demo.py 生成 README 演示图
 ```
 
 ## 说明
