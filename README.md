@@ -1,6 +1,6 @@
 # final-exam-review-kit · 期末复习 Claude Skill
 
-> **English** · A Claude Agent Skill for final-exam review. Give Claude your course slides, textbook, the teacher's key points and homework answers; it builds an **expandable multi-level mind map**, a **self-graded quiz bank with a wrong-answer book**, **step-by-step worked solutions with fill-in answer templates**, and **printable PDFs that never split table rows across pages**. Hard rules stop the usual AI failure modes: silently dropping "unimportant" topics, inventing practice problems, and arithmetic slips (all calculations are generated and verified by code in `tools/`, with regression tests against textbook exercises). Built and used for *Principles of Communications* (Fan Changxin, 7th ed.).
+> **English** · A Claude Agent Skill for final-exam review. Give Claude your course slides, textbook, the teacher's key points and homework answers; it builds an **expandable multi-level mind map**, a **self-graded quiz bank with a wrong-answer book**, **step-by-step worked solutions with fill-in answer templates**, and **printable PDFs that never split table rows across pages**. Hard rules stop the usual AI failure modes: silently dropping "unimportant" topics, inventing practice problems, and arithmetic slips (all calculations are generated and verified by code in `tools/`, with regression tests against textbook exercises). Works for any major and any course, and with other AI assistants (ChatGPT, Gemini, etc.) by pasting `skill/SKILL.md` as a prompt; the worked examples come from *Principles of Communications* (Fan Changxin, 7th ed.).
 
 <p align="center">
   <img src="docs/demo_pcm.png" width="49%" alt="A-law PCM step-by-step encoding">
@@ -34,6 +34,18 @@
 1. 在 Claude（claude.ai）里添加这个技能：上传 `skill/SKILL.md`，或把 `skill` 文件夹打包成 zip 后上传。
 2. 新开一个对话，上传课程资料，说“帮我做【课程名】的期末复习”。
 3. Claude 会先列出资料清单，把不清楚的地方一次问完；你确认大纲后，它再一章一章生成。
+
+### 用其他 AI（ChatGPT、Gemini、豆包、Kimi 等）
+
+`skill/SKILL.md` 本质上是一份规则说明，任何 AI 都能用：
+
+1. 打开 `skill/SKILL.md`，复制 `---` 之后的全部正文；
+2. 在 ChatGPT（自定义指令或项目说明）、Gemini（Gem）、豆包、Kimi 等对话开头粘贴，或者设成长期指令；
+3. 上传课程资料，说“按上面的规则帮我做 XX 课的期末复习”。
+
+区别只在于 Claude 能自动调用这个技能，其他 AI 需要手动粘贴。互动网页要求那个 AI 能生成网页（如 ChatGPT、Gemini 的 Canvas）；`tools/` 里的 Python 工具和用哪个 AI 无关。
+
+适用于任何专业、任何课程，本仓库的示例来自《通信原理》。
 
 ## 配套工具（tools/）
 
